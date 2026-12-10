@@ -207,9 +207,11 @@
       function escapeHtml(v='') { return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
       async function login() {
-        const userId = document.getElementById('loginUserId').value.trim().toUpperCase();
+        const rawUserId = document.getElementById('loginUserId').value.trim();
+        const userId = rawUserId.toUpperCase();
         const password = document.getElementById('loginPassword').value;
-        const email = USER_EMAILS[userId];
+        // Preserve legacy aliases; new employee codes use <code>@contractor.com.
+        const email = USER_EMAILS[userId] || (rawUserId.includes('@') ? rawUserId.toLowerCase() : userId.toLowerCase() + '@contractor.com');
         const msg = document.getElementById('loginMessage');
         if (!sb) {
           msg.textContent = 'ระบบเชื่อมต่อยังไม่พร้อม กรุณารีเฟรชหน้าเว็บ หรือเปลี่ยนเครือข่ายแล้วลองใหม่';
